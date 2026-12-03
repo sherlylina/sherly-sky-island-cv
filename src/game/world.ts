@@ -20,11 +20,24 @@ export const islandBounds = (y: number): [number, number] | null => {
   return [L + inset, R - inset];
 };
 
-export const walkable = (x: number, y: number) => {
-  if (y < ISLE.TOP + 14 || y > ISLE.BOT - 8) return false;
-  const b = islandBounds(y);
-  return !!b && x >= b[0] + 6 && x <= b[1] - 6;
+export const isWater = (x: number, y: number) => {
+  const padX = 10, padTop = 5, padBot = 12;
+  const top = ISLE.TOP - padTop, bot = ISLE.BOT + padBot;
+  if (y < top || y > bot) return true;
+  const rad = ISLE.RAD + padX;
+  let inset = 0;
+  if (y < top + rad) {
+    const dy = top + rad - y;
+    inset = rad - Math.sqrt(Math.max(0, rad * rad - dy * dy));
+  } else if (y > bot - rad) {
+    const dy = y - (bot - rad);
+    inset = rad - Math.sqrt(Math.max(0, rad * rad - dy * dy));
+  }
+  return x < ISLE.L - padX + inset || x > ISLE.R + padX - inset;
 };
+
+export const walkable = (x: number, y: number) =>
+  x >= 6 && x <= WORLD_W - 6 && y >= 6 && y <= WORLD_H - 6;
 
 export type BuildingStyle = "castle" | "library" | "tower" | "workshop" | "mushroom" | "post" | "greenhouse";
 

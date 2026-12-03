@@ -101,9 +101,10 @@ export function drawCat(g: Ctx, ox: number, oy: number, t: number, showBubble: b
 }
 
 /** The player: a girl in a white dress with long curly black hair. */
-export function drawGirl(g: Ctx, px: number, py: number, face: Face, moving: boolean, t: number) {
-  const x = px, y = py;
-  const f = moving ? Math.floor(t * 9) % 2 : 0;
+export function drawGirl(g: Ctx, px: number, py: number, face: Face, moving: boolean, t: number, swimming = false) {
+  const bob = swimming ? Math.round(Math.sin(t * 4) * 1) : 0;
+  const x = px, y = swimming ? py + 6 + bob : py;
+  const f = moving ? Math.floor(t * (swimming ? 6 : 9)) % 2 : 0;
   const sway = moving ? (f ? 1 : -1) : 0;
   const skin = "#ffe6da";
   const hair = "#17111f";
@@ -111,13 +112,15 @@ export function drawGirl(g: Ctx, px: number, py: number, face: Face, moving: boo
   const side = face === "left" || face === "right";
   const s = face === "right" ? 1 : -1; // facing sign for side views
 
-  R(g, "rgba(70,40,110,.2)", x - 5, y, 10, 2);
+  if (!swimming) {
+    R(g, "rgba(70,40,110,.2)", x - 5, y, 10, 2);
 
-  // legs and shoes
-  R(g, skin, x - 3, y - 3 - (f ? 0 : 1) + 0, 2, 3);
-  R(g, skin, x + 1, y - 3 - (f ? 1 : 0) + 0, 2, 3);
-  R(g, "#f2b8cf", x - 3, y - 1 - (f ? 0 : 1), 2, 1);
-  R(g, "#f2b8cf", x + 1, y - 1 - (f ? 1 : 0), 2, 1);
+    // legs and shoes
+    R(g, skin, x - 3, y - 3 - (f ? 0 : 1), 2, 3);
+    R(g, skin, x + 1, y - 3 - (f ? 1 : 0), 2, 3);
+    R(g, "#f2b8cf", x - 3, y - 1 - (f ? 0 : 1), 2, 1);
+    R(g, "#f2b8cf", x + 1, y - 1 - (f ? 1 : 0), 2, 1);
+  }
 
   // long curly hair behind the body
   if (face === "up") {
@@ -142,18 +145,28 @@ export function drawGirl(g: Ctx, px: number, py: number, face: Face, moving: boo
   }
   R(g, hairHi, x - 2, y - 19, 2, 1);
 
-  // white dress
+  // white dress (upper body when swimming)
   R(g, "#ffffff", x - 3, y - 13, 6, 5);
   R(g, "#e3e6f6", x - 3, y - 13, 1, 5);
   R(g, "#ffb3d1", x - 3, y - 9, 6, 1);
-  R(g, "#ffffff", x - 4 + sway, y - 8, 8, 2);
-  R(g, "#ffffff", x - 5 + sway, y - 6, 10, 2);
-  R(g, "#ffffff", x - 6 + sway, y - 4, 12, 2);
-  R(g, "#e3e6f6", x - 6 + sway, y - 3, 12, 1);
-  R(g, "#d6dbf2", x - 6 + sway, y - 2, 12, 1);
+  if (!swimming) {
+    R(g, "#ffffff", x - 4 + sway, y - 8, 8, 2);
+    R(g, "#ffffff", x - 5 + sway, y - 6, 10, 2);
+    R(g, "#ffffff", x - 6 + sway, y - 4, 12, 2);
+    R(g, "#e3e6f6", x - 6 + sway, y - 3, 12, 1);
+    R(g, "#d6dbf2", x - 6 + sway, y - 2, 12, 1);
+  }
 
   // arms
-  if (side) {
+  if (swimming) {
+    const stroke = moving ? (f ? -1 : 1) : 0;
+    if (side) {
+      R(g, skin, x + s * (moving ? (f ? 3 : 1) : 2), y - 11 + stroke, 3, 2);
+    } else {
+      R(g, skin, x - 5 - (moving && f ? 1 : 0), y - 11 + stroke, 2, 2);
+      R(g, skin, x + 3 + (moving && !f ? 1 : 0), y - 11 - stroke, 2, 2);
+    }
+  } else if (side) {
     R(g, "#ffffff", x - 1, y - 13, 2, 2);
     R(g, skin, x - 1, y - 11, 2, 3);
   } else {
@@ -188,6 +201,13 @@ export function drawGirl(g: Ctx, px: number, py: number, face: Face, moving: boo
   if (face !== "up") {
     R(g, "#ffb3d1", x + 2, y - 22, 3, 3);
     R(g, "#ffffff", x + 3, y - 21, 1, 1);
+  }
+
+  // water ripple ring when swimming
+  if (swimming) {
+    const rp = moving ? (f ? 1 : 0) : Math.sin(t * 2.5) > 0 ? 1 : 0;
+    R(g, "rgba(165, 244, 255, .6)", x - 7 - rp, py - 2, 14 + rp * 2, 3);
+    R(g, "#e8fbff", x - 6 - rp, py - 1, 12 + rp * 2, 1);
   }
 }
 

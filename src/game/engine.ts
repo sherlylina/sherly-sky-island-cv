@@ -1,6 +1,6 @@
 import type { SectionId } from "@/data/cv";
 import {
-  WORLD_W, WORLD_H, walkable, buildings, trees, lamps, fountain, npc, fairy, playerStart, doorZone,
+  WORLD_W, WORLD_H, walkable, isWater, buildings, trees, lamps, fountain, npc, fairy, playerStart, doorZone,
 } from "./world";
 import { R, rng } from "./draw";
 import { buildStatic } from "./ground";
@@ -325,11 +325,12 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
         dy = (w.y - py) / dist;
       }
     }
+    const swimming = isWater(px, py);
     moving = dx !== 0 || dy !== 0;
     if (moving) {
       if (!moved) { moved = true; cb.onMove(); }
       if (keyboard && dx && dy) { dx *= 0.7071; dy *= 0.7071; }
-      const sp = 66 * dt;
+      const sp = (swimming ? 52 : 66) * dt;
       const nx = px + dx * sp, ny = py + dy * sp;
       const bx = !blocked(nx, py), by = !blocked(px, ny);
       if (bx) px = nx;
@@ -337,7 +338,22 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
       if (!bx && !by && !keyboard) { path = []; pendingEnter = null; marker = null; }
       face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up";
       stepClock += dt;
-      if (stepClock > 0.24) { stepClock = 0; cb.onStep(); }
+      if (stepClock > (swimming ? 0.3 : 0.24)) {
+        stepClock = 0;
+        cb.onStep();
+        if (swimming) {
+          for (let i = 0; i < 3; i++) {
+            sparks.push({
+              x: px + (Math.random() - 0.5) * 8,
+              y: py - 2,
+              vx: (Math.random() - 0.5) * 18,
+              vy: -14 - Math.random() * 14,
+              life: 0.35 + Math.random() * 0.2,
+              c: i % 2 ? "#e8fbff" : "#9ceeff",
+            });
+          }
+        }
+      }
     } else stepClock = 0.2;
     detectNearby();
   };
@@ -372,7 +388,7 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
     list.push({ y: fountain.y, draw: () => drawFountain(ctx, camX, camYe, t) });
     list.push({ y: npc.y, draw: () => drawCat(ctx, camX, camYe, t, nearby !== "mochi") });
     list.push({ y: fairy.y, draw: () => drawFairy(ctx, camX, camYe, t, nearby !== "luma") });
-    list.push({ y: py, draw: () => drawGirl(ctx, Math.round(px - camX), Math.round(py - camYe), face, moving, t) });
+    list.push({ y: py, draw: () => drawGirl(ctx, Math.round(px - camX), Math.round(py - camYe), face, moving, t, isWater(px, py)) });
     list.sort((a, b) => a.y - b.y).forEach((d) => d.draw());
 
     if (nearby && nearby !== "mochi" && nearby !== "luma") {
