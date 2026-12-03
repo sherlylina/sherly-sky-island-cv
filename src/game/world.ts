@@ -3,7 +3,7 @@ import type { SectionId } from "@/data/cv";
 export const WORLD_W = 760;
 export const WORLD_H = 480;
 
-/** The walkable top of the floating island is a rounded rectangle. */
+/** The walkable top of the island is a rounded rectangle. */
 export const ISLE = { L: 16, R: 744, TOP: 30, BOT: 450, RAD: 60 };
 
 export const islandBounds = (y: number): [number, number] | null => {
@@ -95,7 +95,7 @@ export const lamps = [
 ];
 
 export const fountain = { x: 380, y: 262 };
-/** Mochi the sky cat. */
+/** Mochi the island cat. */
 export const npc = { x: 338, y: 292 };
 /** Luma the fairy (ground anchor, she flutters above it). */
 export const fairy = { x: 484, y: 262 };

@@ -4,7 +4,7 @@ import {
 } from "./world";
 import { R, rng } from "./draw";
 import { buildStatic } from "./ground";
-import { renderSky, drawCloud, drawIslet } from "./sky";
+import { renderOcean, drawWaveSparkles, drawIslet } from "./sky";
 import { drawBuilding, drawSakura, drawLamp, drawFountain, drawCat, drawFairy, drawGirl, type Face } from "./sprites";
 
 export type NearbyId = SectionId | "mochi" | "luma";
@@ -41,7 +41,7 @@ const doorPoint = (id: NearbyId) => {
 export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle {
   const ctx = canvas.getContext("2d")!;
   const ground = buildStatic();
-  let sky: HTMLCanvasElement | null = null;
+  let ocean: HTMLCanvasElement | null = null;
 
   let vw = 320, vh = 180;
   const resize = () => {
@@ -53,7 +53,7 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
     canvas.width = vw;
     canvas.height = vh;
     ctx.imageSmoothingEnabled = false;
-    sky = renderSky(vw, vh);
+    ocean = renderOcean(vw, vh);
   };
   resize();
   const ro = new ResizeObserver(resize);
@@ -188,9 +188,6 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
 
   /* ---------------- scenery state ---------------- */
   const fr = rng(99);
-  const clouds = Array.from({ length: 11 }, () => ({
-    x: fr() * 900, yf: fr() * 0.85, s: 1 + Math.floor(fr() * 3), sp: 2 + fr() * 5, f: 0.1 + fr() * 0.35, a: 0.55 + fr() * 0.4,
-  }));
   const islets = [
     { x: -160, y: 210, s: 1.2, f: 0.55, ph: 0.3 }, { x: -70, y: 400, s: 0.8, f: 0.5, ph: 1.7 },
     { x: 860, y: 120, s: 1.1, f: 0.55, ph: 2.4 }, { x: 900, y: 340, s: 1.4, f: 0.6, ph: 3.9 },
@@ -348,21 +345,13 @@ export function createGame(canvas: HTMLCanvasElement, cb: Callbacks): GameHandle
   const render = () => {
     const M = 50;
     camX = Math.round(vw >= WORLD_W + 2 * M ? -(vw - WORLD_W) / 2 : Math.min(Math.max(px - vw / 2, -M), WORLD_W - vw + M));
-    camY = Math.round(vh >= WORLD_H + 2 * M ? -(vh - WORLD_H) / 2 : Math.min(Math.max(py - 10 - vh / 2, -M), WORLD_H - vh + 90));
-    const bob = Math.round(Math.sin(t * 0.9) * 2);
-    const camYe = camY - bob;
+    camY = Math.round(vh >= WORLD_H + 2 * M ? -(vh - WORLD_H) / 2 : Math.min(Math.max(py - 10 - vh / 2, -M), WORLD_H - vh + M));
+    const camYe = camY;
 
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
-    ctx.drawImage(sky!, 0, 0);
-
-    const period = vw + 220;
-    clouds.forEach((c) => {
-      const sx = ((((c.x + t * c.sp - camX * c.f) % period) + period) % period) - 110;
-      ctx.globalAlpha = c.a;
-      drawCloud(ctx, sx, c.yf * vh - camY * c.f * 0.3, c.s);
-    });
-    ctx.globalAlpha = 1;
+    ctx.drawImage(ocean!, 0, 0);
+    drawWaveSparkles(ctx, vw, vh, t);
     islets.forEach((i) => drawIslet(ctx, i.x - camX * i.f, i.y - camY * i.f, i.s, t, i.ph));
 
     ctx.drawImage(ground, -camX, -camYe);

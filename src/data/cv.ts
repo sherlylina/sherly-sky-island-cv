@@ -27,14 +27,14 @@ export const cv = {
   tagline:
     'Front-end developer building fast, real-time web apps with Angular and other modern frameworks, and always curious about the next tool to learn.',
 
-  /** Mochi the sky cat. */
+  /** Mochi the island cat. */
   guide: [
-    "Meow~ Welcome to Sherly's sky island! I'm Mochi, the keeper of this place.",
+    "Meow~ Welcome to Sherly's island! I'm Mochi, the keeper of this place.",
     'Walk up to any building and press E (or tap it) to step inside. Seven places hold her story.',
     'Press M to fast travel and Q to open your quest log. Visit everywhere to reach LV 7!',
   ],
   welcomeBack:
-    "Welcome back to Sherly's Sky Island. Your progress is right where you left it.",
+    "Welcome back to Sherly's Island. Your progress is right where you left it.",
 
   /** Luma the fairy. */
   fairy: [

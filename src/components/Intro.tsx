@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { cv } from "@/data/cv";
 import { buildings } from "@/game/world";
 import { rng, R } from "@/game/draw";
-import { renderSky, drawCloud, drawIslet } from "@/game/sky";
+import { renderSky, drawWaveSparkles, drawCloud, drawIslet } from "@/game/sky";
 import { drawBuilding, drawSakura, drawGirl, drawCat, drawFairy } from "@/game/sprites";
 import { npc, fairy } from "@/game/world";
 
@@ -30,7 +30,7 @@ function IntroSky() {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas.parentElement!);
     const fr = rng(7);
-    const clouds = Array.from({ length: 9 }, () => ({ x: fr() * 600, yf: fr() * 0.8, s: 1 + Math.floor(fr() * 3), sp: 3 + fr() * 6, a: 0.6 + fr() * 0.35 }));
+    const clouds = Array.from({ length: 9 }, () => ({ x: fr() * 600, yf: fr() * 0.36, s: 1 + Math.floor(fr() * 3), sp: 3 + fr() * 6, a: 0.6 + fr() * 0.35 }));
     const petals = Array.from({ length: 46 }, () => ({ x: fr() * 600, y: fr() * 400, vy: 10 + fr() * 16, vx: 6 + fr() * 10, ph: fr() * 6.28, big: fr() < 0.35 }));
     const castle = buildings.find((b) => b.style === "castle")!;
     let t = 0, raf = 0, last = performance.now();
@@ -46,10 +46,11 @@ function IntroSky() {
         drawCloud(ctx, ((((c.x + t * c.sp) % period) + period) % period) - 110, c.yf * vh, c.s);
       });
       ctx.globalAlpha = 1;
+      drawWaveSparkles(ctx, vw, vh, t, Math.round(vh * 0.56));
       const wide = canvas.clientWidth >= 900 && canvas.clientWidth / canvas.clientHeight > 1.2;
-      const cx = Math.round(wide ? vw * 0.7 : vw / 2), baseY = Math.round(vh * (wide ? 0.74 : 0.8)) + Math.round(Math.sin(t * 0.9) * 2);
-      drawIslet(ctx, vw * (wide ? 0.45 : 0.14), vh * 0.3, 1.1, t, 1, true);
-      drawIslet(ctx, vw * 0.88, vh * 0.2, 0.9, t, 2.5, true);
+      const cx = Math.round(wide ? vw * 0.7 : vw / 2), baseY = Math.round(vh * (wide ? 0.74 : 0.8));
+      drawIslet(ctx, vw * (wide ? 0.45 : 0.14), vh * 0.62, 1.0, t, 1, true);
+      drawIslet(ctx, vw * 0.88, vh * 0.60, 0.85, t, 2.5, true);
       drawIslet(ctx, cx, baseY, 3.4, t, 0, false);
       // castle standing on the islet
       drawBuilding(ctx, castle, castle.x - (cx - castle.w / 2), castle.y - (baseY - 4 - castle.h), t);
@@ -85,7 +86,7 @@ export default function Intro({ onStart }: { onStart: () => void }) {
     <div className="intro">
       <IntroSky />
       <main className="intro-card frame">
-        <p className="px intro-eyebrow">~ Sky Island Journey ~</p>
+        <p className="px intro-eyebrow">~ Island Journey ~</p>
         <h1 className="px intro-name">{cv.name}</h1>
         <p className="px intro-role">
           {cv.title} &middot; {cv.location}

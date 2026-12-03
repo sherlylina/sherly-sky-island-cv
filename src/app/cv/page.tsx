@@ -11,7 +11,7 @@ export default function PlainCV() {
   return (
     <main className="plain">
       <nav className="plain-nav">
-        <Link href="/">&larr; Back to the sky island</Link>
+        <Link href="/">&larr; Back to the island</Link>
         <DownloadPdfButton />
       </nav>
 

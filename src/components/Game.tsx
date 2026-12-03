@@ -211,7 +211,7 @@ export default function Game() {
 
   return (
     <div className="stage">
-      <canvas ref={canvasRef} aria-label="Interactive pixel-art sky island. Each house opens a section of the CV." />
+      <canvas ref={canvasRef} aria-label="Interactive pixel-art island. Each house opens a section of the CV." />
 
       {phase === "play" && (
         <Hud

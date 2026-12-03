@@ -1,18 +1,37 @@
 import { R, mix, rng, type Ctx } from "./draw";
 
-export function renderSky(vw: number, vh: number): HTMLCanvasElement {
+export function renderOcean(vw: number, vh: number): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = vw;
   c.height = vh;
   const g = c.getContext("2d")!;
   const stops: [number, number[]][] = [
-    [0, [104, 176, 238]], [0.35, [178, 196, 248]], [0.65, [246, 200, 238]], [1, [255, 226, 210]],
+    [0, [86, 186, 226]], [0.5, [68, 166, 214]], [1, [54, 142, 196]],
   ];
   for (let y = 0; y < vh; y += 3) {
     const u = y / vh;
     let i = 0;
     while (i < stops.length - 2 && u > stops[i + 1][0]) i++;
     const [u0, c0] = stops[i], [u1, c1] = stops[i + 1];
+    R(g, mix(c0, c1, Math.min(1, Math.max(0, (u - u0) / (u1 - u0)))), 0, y, vw, 3);
+  }
+  return c;
+}
+
+export function renderSky(vw: number, vh: number): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = vw;
+  c.height = vh;
+  const g = c.getContext("2d")!;
+  const horizon = Math.round(vh * 0.54);
+  const skyStops: [number, number[]][] = [
+    [0, [104, 176, 238]], [0.5, [168, 206, 248]], [1, [242, 224, 232]],
+  ];
+  for (let y = 0; y < horizon; y += 3) {
+    const u = y / horizon;
+    let i = 0;
+    while (i < skyStops.length - 2 && u > skyStops[i + 1][0]) i++;
+    const [u0, c0] = skyStops[i], [u1, c1] = skyStops[i + 1];
     R(g, mix(c0, c1, Math.min(1, Math.max(0, (u - u0) / (u1 - u0)))), 0, y, vw, 3);
   }
   // sun with a soft halo
@@ -26,7 +45,35 @@ export function renderSky(vw: number, vh: number): HTMLCanvasElement {
     const hw = Math.round(Math.sqrt(169 - dy * dy));
     R(g, "#fff6d0", sx - hw, sy + dy, hw * 2, 1);
   }
+  // ocean below horizon
+  const seaStops: [number, number[]][] = [
+    [0, [118, 204, 236]], [0.35, [76, 174, 218]], [1, [54, 142, 196]],
+  ];
+  for (let y = horizon; y < vh; y += 3) {
+    const u = (y - horizon) / Math.max(1, vh - horizon);
+    let i = 0;
+    while (i < seaStops.length - 2 && u > seaStops[i + 1][0]) i++;
+    const [u0, c0] = seaStops[i], [u1, c1] = seaStops[i + 1];
+    R(g, mix(c0, c1, Math.min(1, Math.max(0, (u - u0) / (u1 - u0)))), 0, y, vw, 3);
+  }
+  // subtle horizon highlight
+  R(g, "rgba(255,255,255,.35)", 0, horizon, vw, 1);
   return c;
+}
+
+export function drawWaveSparkles(g: Ctx, vw: number, vh: number, t: number, startY = 0) {
+  const r = rng(42);
+  for (let i = 0; i < 36; i++) {
+    const bx = r() * vw;
+    const by = startY + r() * Math.max(1, vh - startY);
+    const ph = r() * 6.28;
+    const w = 4 + Math.floor(r() * 6);
+    const drift = ((bx + t * (4 + (i % 3) * 2)) % (vw + 20)) - 10;
+    const alpha = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 2 + ph));
+    g.globalAlpha = alpha;
+    R(g, "#d8f6ff", Math.round(drift), Math.round(by), w, 1);
+  }
+  g.globalAlpha = 1;
 }
 
 export function drawCloud(g: Ctx, x: number, y: number, s: number) {
@@ -38,13 +85,23 @@ export function drawCloud(g: Ctx, x: number, y: number, s: number) {
 }
 
 export function drawIslet(g: Ctx, x: number, y: number, s: number, t: number, ph: number, tree = true) {
-  const cy = Math.round(y) + Math.round(Math.sin(t * 0.7 + ph) * 3);
+  const cy = Math.round(y);
   const cx = Math.round(x);
-  const a = Math.round(24 * s), th = Math.round(4 * s), depth = Math.round(30 * s);
-  for (let k = 0; k < depth; k++) {
-    const hw = Math.round(a * Math.pow(1 - k / depth, 0.8));
-    R(g, k < 2 ? "#c9a07c" : mix([170, 152, 180], [104, 92, 136], k / depth), cx - hw, cy + th + k, hw * 2, 1);
+  const a = Math.round(24 * s), th = Math.round(4 * s);
+  const ripple = Math.sin(t * 2.2 + ph) > 0 ? 1 : 0;
+  // shallow turquoise water & gentle seafoam ring
+  for (let dy = -th - 2; dy <= th + 5; dy++) {
+    const ry = th + 4;
+    const hw = Math.round((a + 7 + ripple) * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry + 0.01))));
+    R(g, "rgba(155, 240, 248, 0.38)", cx - hw, cy + dy + 2, hw * 2, 1);
   }
+  // sandy beach rim
+  for (let dy = -th - 1; dy <= th + 3; dy++) {
+    const ry = th + 2.5;
+    const hw = Math.round((a + 4) * Math.sqrt(Math.max(0, 1 - (dy * dy) / (ry * ry + 0.01))));
+    R(g, dy > th + 1 ? "#d9b574" : "#f5deb3", cx - hw, cy + dy + 1, hw * 2, 1);
+  }
+  // green grass top
   for (let dy = -th; dy <= th; dy++) {
     const hw = Math.round(a * Math.sqrt(Math.max(0, 1 - (dy * dy) / (th * th + 0.01))));
     R(g, dy > th - 2 ? "#5aa86a" : "#8fd68c", cx - hw, cy + dy, hw * 2, 1);
