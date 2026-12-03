@@ -297,6 +297,7 @@ export const cv = {
         url: 'https://www.linkedin.com/in/sherly-a-26a60a115/',
       },
       { label: 'GitHub', url: 'https://github.com/sherlylina' },
+      { label: 'Web', url: 'https://sherlylina.github.io' },
     ] as Link[],
   },
 };
