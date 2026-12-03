@@ -1,4 +1,4 @@
-# Sherly Anjelina: Sky Island CV
+# Sherly Anjelina: Sky Island CV Next.js
 
 An interactive pixel-art CV built with Next.js. Walk a girl with long curly black hair around a floating sky island covered in pink sakura trees, and visit seven buildings to read the CV. All art is drawn in code and all sound is synthesised live, so there are no image or audio assets to license.
 
