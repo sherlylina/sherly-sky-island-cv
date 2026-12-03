@@ -40,12 +40,12 @@ export const cv = {
   fairy: [
     "Hi hi! I'm Luma, the island fairy. Sherly asked me to keep an eye on the castle.",
     'Fun fact: Sherly learned HTML, CSS and JavaScript in just two months, and turned it into a career.',
-    'Psst... the castle holds her biggest story: leading the front end of OCA Interaction at Telkom Indonesia.',
+    'Psst... the castle holds her biggest story: contributing heavily to the front end of OCA Interaction at Telkom Indonesia.',
   ],
 
   about: {
     paragraphs: [
-      'Front-end developer with over seven years of experience building responsive, real-time web applications with Angular as my strongest framework, alongside React.js, Next.js and Vue.js. I led the front-end team behind OCA Interaction, an omnichannel CRM platform at Telkom Indonesia.',
+      'Front-end developer with over seven years of experience building responsive, real-time web applications with Angular as my strongest framework, alongside React.js, Next.js and Vue.js. I have been a key front-end contributor to OCA Interaction, an omnichannel CRM platform at Telkom Indonesia.',
       'I learn new frameworks and tools quickly, and I enjoy turning complex product requirements into fast, accessible and well-structured interfaces, and I work comfortably across design, backend and product teams to ship features that people actually use.',
     ],
     rows: [
@@ -168,7 +168,7 @@ export const cv = {
       location: 'Central Jakarta, Indonesia · Hybrid',
       meta: 'Joined as Frontend Developer (May 2021), promoted to Middle Frontend Developer (May 2023).',
       bullets: [
-        "Lead the front-end team for OCA Interaction, an interactive CRM and CPaaS omnichannel platform, which grew from scratch into one of Telkom's most active products (rank S).",
+        "Key front-end contributor for OCA Interaction, an interactive CRM and CPaaS omnichannel platform, helping grow it from scratch into one of Telkom's most active products (rank S).",
         'Build real-time chat and notification features with Angular, Socket.IO and Pusher, keeping conversations in sync across agents and channels.',
         "Developed the user Dashboard in Angular, plus a Live Chat widget and an embeddable SDK in React.js for customers' own websites.",
         'Collaborate daily with UI/UX designers, backend engineers and other product teams to plan, review and ship releases.',
@@ -208,7 +208,7 @@ export const cv = {
     {
       name: 'OCA Interaction',
       description:
-        'Interactive CRM for sales and customer-service teams. Agents manage conversations from many channels, tickets and customer records in one real-time workspace. I lead its front-end team.',
+        'Interactive CRM for sales and customer-service teams. Agents manage conversations from many channels, tickets and customer records in one real-time workspace. One of my main front-end contributions.',
       tags: ['Angular', 'Socket.IO', 'Pusher', 'CPaaS', 'Real-time'],
       image: '/images/oca-interaction.jpg',
       imageAlt: 'OCA Interaction login screen and ticket and inbox views',
