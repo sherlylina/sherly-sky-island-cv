@@ -1,6 +1,6 @@
-# Sherly Anjelina: Sky Island CV Next.js
+# Sherly Anjelina: Island CV Next.js
 
-An interactive pixel-art CV built with Next.js. Walk a girl with long curly black hair around a floating sky island covered in pink sakura trees, and visit seven buildings to read the CV. All art is drawn in code and all sound is synthesised live, so there are no image or audio assets to license.
+An interactive pixel-art CV built with Next.js. Walk a girl with long curly black hair around a sunny pixel-art island surrounded by ocean water and covered in pink sakura trees, and visit seven buildings to read the CV. All art is drawn in code and all sound is synthesised live, so there are no image or audio assets to license.
 
 ## Run it
 
@@ -35,13 +35,13 @@ Progress (level, visited houses, badges, read quests, sound setting) is saved in
 | Castle | Work experience |
 | Workshop (gears, smoke) | Projects, shown as quests |
 | Greenhouse | Skills |
-| Post Office (balloon, mailbox) | Contact (email and WhatsApp) |
+| Post Office (balloon, mailbox) | Contact (email, LinkedIn, GitHub, Web) |
 
-Friends: Mochi the sky cat and Luma the fairy.
+Friends: Mochi the island cat and Luma the fairy.
 
 ## Editing the content
 
-Everything lives in `src/data/cv.ts` (text, links, dates, skill levels, NPC dialogue, contact details). Project screenshots are in `public/images/`. The phone number is turned into a WhatsApp link automatically (a leading `0` becomes `62`).
+Everything lives in `src/data/cv.ts` (text, links, dates, skill levels, NPC dialogue, contact details). Project screenshots are in `public/images/`.
 
 ## Code map
 

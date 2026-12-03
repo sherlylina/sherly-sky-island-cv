@@ -185,8 +185,8 @@ function Content({
       return (
         <>
           <p>
-            Let&apos;s connect! Email me, or send a WhatsApp message and
-            I&apos;ll get back to you.
+            Let&apos;s connect! Email me or reach out on any of the links below
+            and I&apos;ll get back to you.
           </p>
           <ul className="links">
             <li>

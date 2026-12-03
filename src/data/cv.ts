@@ -290,7 +290,6 @@ export const cv = {
 
   contact: {
     email: 'sherlynjelina@gmail.com',
-    /** Opens WhatsApp chat. Leading 0 is converted to Indonesia's +62. */
     links: [
       {
         label: 'LinkedIn',
