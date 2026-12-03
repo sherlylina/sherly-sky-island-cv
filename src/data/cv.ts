@@ -51,7 +51,7 @@ export const cv = {
     rows: [
       { label: 'Class', value: 'Front End Developer' },
       { label: 'Location', value: 'Jakarta, Indonesia' },
-      { label: 'Work style', value: 'Hybrid, team lead mindset' },
+      { label: 'Work style', value: 'Hybrid' },
     ],
     stats: [
       { value: '7+', label: 'Years building web apps' },
