@@ -11,14 +11,6 @@ npm run dev          # http://localhost:3000
 npm run build && npx serve out
 ```
 
-## Deploy to GitHub Pages
-
-1. Create a GitHub repository and push this project to the `main` branch.
-2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Each push to `main` builds the static export (`out/`) and deploys automatically.
-
-If the repository is named `<username>.github.io`, it publishes at `https://<username>.github.io/`. Any other repository name publishes at `https://<username>.github.io/<repo-name>/`, and `next.config.mjs` sets `basePath` automatically during the GitHub Actions build.
-
 ## How to play
 
 | Action | Control |
